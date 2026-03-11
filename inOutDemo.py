@@ -2,6 +2,7 @@ from collections import defaultdict, deque
 from typing import List, Optional
 
 #defaultdict可以向字典中添加不存在的键
+#要记录递归的变量，有两种方法，一种是nonlocal，一种是利用类中的成员变量
 
 #input函数返回字符串类型的数据
 dic = set()#集合类型
@@ -55,6 +56,24 @@ def build_tree(data: List[Optional[int]]) -> Optional[TreeNode]:
             queue.append(node.right)
         i += 1
     return root
+#层序遍历二叉树
+def levelOrder(root: Optional[TreeNode]) -> List[List[int]]:
+    if root is None:
+        return []
+    res = []
+    p = deque([root])
+    while p:
+        size = len(p)
+        levelres = []
+        for _ in range(size):
+            node = p.popleft()
+            levelres.append(node.val)
+            if node.left:
+                p.append(node.left)
+            if node.right:
+                p.append(node.right)
+        res.append(levelres)
+    return res
 
 if __name__ == "__main__":
     main()
