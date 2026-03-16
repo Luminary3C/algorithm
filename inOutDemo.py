@@ -8,7 +8,6 @@ from typing import List, Optional
 dic = set()#集合类型
 def main():
     data1 = list(map(int, input("输入以逗号分割的一行数据：").split(",")))
-    # = [int(x) for x in input("输入以空格分割的一行数据：").split()]
     for i,item in enumerate(data1):
         print(i,item)
     #三维列表初始化
@@ -24,6 +23,14 @@ class ListNode:
     def __init__(self, val, next=None):
         self.val = val
         self.next = next
+#按照list构建单链表
+def create_linked_list(arr):
+    dummy = ListNode(0)
+    curr = dummy
+    for x in arr:
+        curr.next = ListNode(x)
+        curr = curr.next
+    return dummy.next
 
 #二叉树的定义
 class TreeNode:
