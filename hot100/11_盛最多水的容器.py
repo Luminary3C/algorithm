@@ -1,6 +1,6 @@
 from typing import List
 #双指针代表的是 可以作为容器边界的所有位置的范围
-#每次移动短板
+#每次只有向中间移动移动短板，才可能变大容积
 class Solution:
     def maxArea(self, height: List[int]) -> int:
         res = 0
