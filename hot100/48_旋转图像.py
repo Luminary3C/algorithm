@@ -3,20 +3,14 @@ from typing import List
 
 class Solution:
     def rotate(self, matrix: List[List[int]]) -> None:
-        """
-        Do not return anything, modify matrix in-place instead.
-        """
         n = len(matrix)
-        top, bottom, left, right = 0, n-1, 0, n-1
-        for _ in range(n//2):
-            for i in range(right-left):
-                tmp = matrix[top][left+i]
-                matrix[top][left+i] = matrix[bottom-i][left]
-                matrix[bottom-i][left] = matrix[bottom][right-i]
-                matrix[bottom][right-i] = matrix[top+i][right]
-                matrix[top+i][right] = tmp
-            top+=1
-            bottom-=1
-            left+=1
-            right-=1
+        # 第一步：转置
+        for i in range(n):
+            for j in range(i):  # 遍历对角线下方元素
+                matrix[i][j], matrix[j][i] = matrix[j][i], matrix[i][j]
+
+        # 第二步：行翻转
+        for row in matrix:
+            row.reverse()
+
 

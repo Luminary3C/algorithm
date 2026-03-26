@@ -1,4 +1,7 @@
 from typing import List
+from collections import Counter
+
+
 #通过计数来比较两个字符串是否为异位词
 #长度过大则考虑哈希表
 
@@ -16,38 +19,30 @@ class Solution:
             end+=1
         return res
 
+
 class Solution2:
     def findAnagrams(self, s: str, p: str) -> List[int]:
-        n, m = len(s), len(p)
-        if n < m: return []  # 基础边界检查
+        cnt_p = Counter(p)  # 统计 p 的每种字母的出现次数
+        cnt_s = Counter()  # 统计 s 的长为 len(p) 的子串 t 的每种字母的出现次数
+        ans = []
 
-        res = []
-        listp = [0] * 26
-        listtmp = [0] * 26
+        for right, c in enumerate(s):
+            cnt_s[c] += 1  # 右端点字母进入窗口
 
-        # 1. 初始化 p 的频率数组
-        for c in p:
-            listp[ord(c) - 97] += 1
+            left = right - len(p) + 1
+            if left < 0:  # 窗口长度不足 len(p)
+                continue
 
-        # 2. 开始滑动窗口
-        for i in range(n):
-            # 右端点字符进入窗口
-            listtmp[ord(s[i]) - 97] += 1
+            if cnt_s == cnt_p:  # t 和 p 的每种字母的出现次数都相同
+                ans.append(left)  # t 左端点下标加入答案
 
-            # 当窗口长度超过 m 时，左端点字符移出窗口
-            if i >= m:
-                listtmp[ord(s[i - m]) - 97] -= 1
+            cnt_s[s[left]] -= 1  # 左端点字母离开窗口
 
-            # 3. 只要当前窗口长度等于 m，就进行比较
-            # 这样可以确保最后一个字符也被包含在判断中
-            if i >= m - 1:
-                if listtmp == listp:
-                    res.append(i - m + 1)
-        return res
+        return ans
 
 if __name__=="__main__":
     s = "cbaebabacd"
     p = "abc"
-    test = Solution2()
+    test = Solution()
     res = test.findAnagrams(s, p)
     print(res)

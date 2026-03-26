@@ -14,8 +14,8 @@ class Solution:
             res = max(res, pre[i+1] - premin[i])
         return res
 
-class Solution:
-    def maxSubArray(nums):
+class Solution2:
+    def maxSubArray(nums: List[int]):
         cur_sum = max_sum = nums[0]
         for x in nums[1:]:
             # 核心逻辑：维护当前元素结尾的最大值
