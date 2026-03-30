@@ -1,3 +1,5 @@
+from typing import Optional
+
 
 class ListNode:
     def __init__(self, val=0, next=None):
@@ -16,34 +18,26 @@ def create_list(nums):
 
     return dummy
 
-def reverse(head, left, right):
-    pre_node = head
-    count = 1
-    while count<left:
-        pre_node = pre_node.next
-        count+=1
-    cur_node = pre_node.next
-    while count!=right:
-        count+=1
-        next_node = cur_node.next
-        cur_node.next = next_node.next
-        next_node.next = pre_node.next
-        pre_node.next = next_node
-    #return head.next
-    res = []
-    point = head.next
-    while point is not None:
-        res.append(point.val)
-        point = point.next
-    return res
-
-
+def reverseBetween(self, head: Optional[ListNode], left: int, right: int) -> Optional[ListNode]:
+    dummy = ListNode(0, head)
+    p0 = dummy
+    for _ in range(left-1):
+        p0 = p0.next
+    pre = None
+    cur = head
+    for _ in range(right-left+1):
+        nxt = cur
+        cur.next = pre
+        pre = cur
+        cur = nxt
+    p0.next.next = cur
+    p0.next = pre
 
 
 nums = list(map(int, input().split(" ")))
 left = int(input())
 right = int(input())
 head = create_list(nums)
-res = reverse(head, left, right)
+res = reverseBetween(head, left, right)
 print(res)
 
