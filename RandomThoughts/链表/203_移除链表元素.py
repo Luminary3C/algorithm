@@ -5,7 +5,7 @@
 #         self.next = next
 from typing import Optional
 
-from inOutDemo import ListNode
+from ioDemo import ListNode
 
 
 # 定义单向链表节点
