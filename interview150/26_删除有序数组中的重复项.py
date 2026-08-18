@@ -3,7 +3,7 @@ from typing import List
 
 class Solution:
     def removeDuplicates(self, nums: List[int]) -> int:
-        slow, fast = 0, 1
+        slow = 0
         n = len(nums)
         for fast in range(1, n):
             if nums[fast]!=nums[slow]:
