@@ -1,5 +1,6 @@
 from typing import Optional
-
+# 尾节点处接入另一个链表的开头
+# 这样就确保两链表的长度相同，当p == q时，要么是相交节点，要么是空节点。
 
 class ListNode:
     def __init__(self, val):

@@ -22,23 +22,33 @@ class Solution:
 
 class Solution2:
     def findAnagrams(self, s: str, p: str) -> List[int]:
-        cnt_p = Counter(p)  # 统计 p 的每种字母的出现次数
-        cnt_s = Counter()  # 统计 s 的长为 len(p) 的子串 t 的每种字母的出现次数
-        ans = []
+        n, m = len(s), len(p)
+        if n < m:
+            return []
 
-        for right, c in enumerate(s):
-            cnt_s[c] += 1  # 右端点字母进入窗口
+        res = []
+        cnt_s = [0] * 26
+        cnt_p = [0] * 26
 
-            left = right - len(p) + 1
-            if left < 0:  # 窗口长度不足 len(p)
-                continue
+        # 初始化：统计 p 和 s 的第一个窗口
+        for i in range(m):
+            cnt_p[ord(p[i]) - ord('a')] += 1
+            cnt_s[ord(s[i]) - ord('a')] += 1
 
-            if cnt_s == cnt_p:  # t 和 p 的每种字母的出现次数都相同
-                ans.append(left)  # t 左端点下标加入答案
+        if cnt_s == cnt_p:
+            res.append(0)
 
-            cnt_s[s[left]] -= 1  # 左端点字母离开窗口
+        # 滑动窗口：移出左侧字符，加入右侧字符
+        for right in range(m, n):
+            left = right - m
 
-        return ans
+            cnt_s[ord(s[left]) - ord('a')] -= 1
+            cnt_s[ord(s[right]) - ord('a')] += 1
+
+            if cnt_s == cnt_p:
+                res.append(left + 1)
+
+        return res
 
 if __name__=="__main__":
     s = "cbaebabacd"

@@ -1,5 +1,6 @@
 from typing import List
 from collections import defaultdict
+#注意，滑动窗口需要保证元素的非负性才能使用
 #参考两数之和的思路，j遍历前缀和，看在此之前有多少前缀和满足值为pre[j]-k
 #使用哈希表存储
 

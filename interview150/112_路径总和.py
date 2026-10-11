@@ -18,6 +18,7 @@ class Solution:
                 return True
             if node.right and dfs(node.right, cur_sum):
                 return True
+            return False
 
         return dfs(root, 0)
 

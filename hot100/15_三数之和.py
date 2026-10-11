@@ -1,4 +1,5 @@
-
+#枚举i，问题变为：nums[j]+nums[k] = nums[i]
+#避免重复的方式：外层循环要跳过连续相同的元素，内层同理
 class Solution:
     def threeSum(self, nums: list[int]) -> list[list[int]]:
         res = []
@@ -23,7 +24,7 @@ class Solution:
                     while l<r and nums[r]==nums[r-1]:
                         r-=1
                     l+=1
-                    #r-=1
+                    r-=1
         return res
 
 
