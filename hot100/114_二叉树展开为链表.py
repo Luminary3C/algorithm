@@ -1,4 +1,6 @@
 from typing import Optional
+#直接采用先序遍历会导致修改right指针的时候丢失右子树
+#可以考虑逆先序遍历，先处理右子树，记录上一个处理的子树然后头插法连接
 
 class TreeNode:
     def __init__(self, val=0, left=None, right=None):

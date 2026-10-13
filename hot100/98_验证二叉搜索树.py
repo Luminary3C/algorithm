@@ -8,15 +8,15 @@ class TreeNode:
         self.right = right
 class Solution:
     def isValidBST(self, root: Optional[TreeNode]) -> bool:
-        pre = []
+        nums = []
         def inOrder(root: Optional[TreeNode])-> Optional[TreeNode]:
             if root is None:
                 return
             inOrder(root.left)
-            pre.append(root.val)
+            nums.append(root.val)
             inOrder(root.right)
         inOrder(root)
-        for i in range(1, len(pre)):
-            if pre[i]<=pre[i-1]:
+        for i in range(1, len(nums)):
+            if nums[i]<=nums[i-1]:
                 return False
         return True

@@ -1,5 +1,6 @@
 from typing import List
 #四种大小情况都可以根据lower_bound进行切换
+#本质上需要一个函数，查找第一个>=target的位置，没有则返回数组长度
 
 class Solution:
     def searchRange(self, nums: List[int], target: int) -> List[int]:
@@ -18,6 +19,6 @@ def lower_bound(nums: List[int], target: int) -> int:
                 right = mid-1
             else:
                 left=mid+1
-        return left
+        return left#left是第一个>=target的位置
 
 

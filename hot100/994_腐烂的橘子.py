@@ -7,7 +7,7 @@ class Solution:
         m, n = len(grid), len(grid[0])
         fresh = 0
         ans = 0
-        q = []
+        q = deque()
         for i, val1 in enumerate(grid):
             for j, val2 in enumerate(grid[0]):
                 if grid[i][j]==1:

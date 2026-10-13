@@ -5,20 +5,20 @@ class Solution:
     def generateParenthesis(self, n: int) -> List[str]:
         res = []
         tmp = []
-        def func(i, left, right):#已经有几个括号
+        def func(l, r):
             nonlocal tmp
-            if i==2*n:
+            if l == n and r == n:
                 res.append("".join(tmp))
                 return
-            if left<n:
+            if l<n:
                 tmp.append("(")
-                func(i+1, left+1,right)
+                func(l+1,r)
                 tmp.pop()
-            if right<left:
+            if r<l:
                 tmp.append(")")
-                func(i + 1, left, right+1)
+                func(l, r+1)
                 tmp.pop()
-        func(0,0,0)
+        func(0,0)
         return res
 
 if __name__=="__main__":

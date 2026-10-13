@@ -1,6 +1,7 @@
 import bisect
 from typing import List
 #循环中要避免重复选取的情况，start记录当前已经选择过的下标
+#每一次递归不许使用之前的下标索引，从而避免重复
 
 class Solution:
     def combinationSum(self, candidates: List[int], target: int) -> List[List[int]]:
@@ -10,7 +11,6 @@ class Solution:
             return res
         tmpres = []
         def dfs(start, tmpsum):
-            nonlocal tmpres
             if tmpsum==target:
                 res.append(list(tmpres))
                 return
